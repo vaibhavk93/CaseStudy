@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Case Thinking Playbook — McKinsey × Revolut Edition</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --black: #0A0A0A;
+    --white: #FAFAFA;
+    --revolut-blue: #191C1F;
+    --accent: #6E56CF;
+    --accent2: #00D4AA;
+    --accent3: #F7B955;
+    --danger: #E5484D;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --card-bg: #F9FAFB;
+    --code-bg: #1E1E2E;
+    --sidebar-w: 260px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: var(--revolut-blue);
+    color: #fff;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 40px 0;
+  }
+  .sidebar-logo {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+  }
+  .sidebar-section {
+    padding: 16px 24px 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+  .sidebar a {
+    display: block;
+    padding: 7px 24px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .sidebar a:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.06);
+    border-left-color: var(--accent2);
+  }
+
+  /* MAIN */
+  .main {
+    margin-left: var(--sidebar-w);
+    padding: 0;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--revolut-blue);
+    color: #fff;
+    padding: 80px 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(110,86,207,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    max-width: 600px;
+  }
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin-bottom: 32px;
+  }
+  .hero-tags {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .hero-tag {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* CONTENT */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 60px;
+  }
+
+  /* CHAPTER */
+  .chapter {
+    margin-bottom: 80px;
+    scroll-margin-top: 24px;
+  }
+  .chapter-number {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .chapter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .chapter-subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 36px 0 12px;
+    color: var(--black);
+  }
+  h4 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 28px 0 10px;
+  }
+  p { margin-bottom: 14px; }
+
+  /* CALLOUT BOXES */
+  .box {
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .box-concept {
+    background: #EEF2FF;
+    border-left: 4px solid var(--accent);
+  }
+  .box-warning {
+    background: #FFF7ED;
+    border-left: 4px solid var(--accent3);
+  }
+  .box-danger {
+    background: #FFF1F2;
+    border-left: 4px solid var(--danger);
+  }
+  .box-success {
+    background: #F0FDF9;
+    border-left: 4px solid var(--accent2);
+  }
+  .box-dark {
+    background: var(--revolut-blue);
+    color: #fff;
+    border-left: 4px solid var(--accent2);
+  }
+  .box-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0.6;
+  }
+
+  /* DIALOGUE */
+  .dialogue {
+    background: var(--code-bg);
+    border-radius: 10px;
+    padding: 24px;
+    margin: 20px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+  .dialogue .interviewer { color: #89DCEB; }
+  .dialogue .candidate { color: #A6E3A1; }
+  .dialogue .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-top: 12px;
+    margin-bottom: 2px;
+    display: block;
+  }
+
+  /* CODE / ASCII */
+  pre, .ascii {
+    background: var(--code-bg);
+    color: #CDD6F4;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 20px 24px;
+    border-radius: 10px;
+    margin: 16px 0;
+    overflow-x: auto;
+    line-height: 1.6;
+  }
+  .ascii { color: #89DCEB; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13.5px;
+  }
+  th {
+    background: var(--revolut-blue);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: var(--card-bg); }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; margin: 12px 0; }
+  .checklist li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+    font-size: 14px;
+  }
+  .checklist li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+    font-weight: 700;
+  }
+  .checklist.cross li::before {
+    content: '✗';
+    color: var(--danger);
+  }
+
+  /* STEP LIST */
+  .steps { counter-reset: step; list-style: none; margin: 16px 0; }
+  .steps li {
+    counter-increment: step;
+    padding: 12px 0 12px 48px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* EQUATION */
+  .equation {
+    background: linear-gradient(135deg, #1E1E2E 0%, #2D2B55 100%);
+    color: #CDD6F4;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 24px 28px;
+    border-radius: 12px;
+    margin: 20px 0;
+    font-size: 14px;
+    border: 1px solid rgba(110,86,207,0.3);
+  }
+  .equation .eq-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 8px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+  .equation .eq-main {
+    font-size: 18px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .equation .eq-sub {
+    font-size: 12px;
+    color: rgba(205,214,244,0.6);
+    line-height: 1.9;
+  }
+
+  /* GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: 13.5px;
+  }
+  .card-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--black);
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  /* PHASE BADGE */
+  .phase {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  /* SUMMARY BOX */
+  .summary {
+    background: var(--revolut-blue);
+    color: #fff;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 32px 0 0;
+  }
+  .summary h4 {
+    color: var(--accent2);
+    margin-top: 0;
+  }
+  .summary ul {
+    margin: 8px 0 0 18px;
+    font-size: 13.5px;
+    line-height: 2;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* REVOLUT SIGNAL BADGE */
+  .signal {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .signal-high { background: #DCFCE7; color: #15803D; }
+  .signal-med { background: #FEF9C3; color: #854D0E; }
+  .signal-low { background: #FEE2E2; color: #991B1B; }
+
+  /* PRINT */
+  @media print {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .content { padding: 40px; }
+  }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .content { padding: 24px; }
+    .hero { padding: 40px 24px; }
+    .hero h1 { font-size: 32px; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">Case Thinking Playbook</div>
+  <div class="sidebar-section">Foundation</div>
+  <a href="#ch0">00 · How To Use This Book</a>
+  <a href="#ch1">01 · Recursive MECE Thinking</a>
+  <a href="#ch2">02 · The Master Framework</a>
+  <div class="sidebar-section">Decomposition</div>
+  <a href="#ch3">03 · Issue Trees</a>
+  <a href="#ch4">04 · Hypothesis Trees</a>
+  <a href="#ch5">05 · Decision Trees & Matrices</a>
+  <div class="sidebar-section">Business Equations</div>
+  <a href="#ch6">06 · Revenue Equations Library</a>
+  <div class="sidebar-section">Issue Tree Library</div>
+  <a href="#ch7">07 · 20 Reusable MECE Trees</a>
+  <div class="sidebar-section">Communication</div>
+  <a href="#ch8">08 · Consulting Communication</a>
+  <div class="sidebar-section">Full Case Walkthroughs</div>
+  <a href="#ch9">09 · Increase Instagram Revenue</a>
+  <a href="#ch10">10 · Increase Revolut Revenue</a>
+  <a href="#ch11">11 · Improve Revolut Onboarding</a>
+  <a href="#ch12">12 · Netflix Revenue Growth</a>
+  <div class="sidebar-section">Metrics Framework</div>
+  <a href="#ch13">13 · Metrics Architecture</a>
+  <div class="sidebar-section">Practice</div>
+  <a href="#ch14">14 · 40 Practice Cases</a>
+  <div class="sidebar-section">Appendix</div>
+  <a href="#ch15">15 · Revolut Interview Decoded</a>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">McKinsey × Revolut × Bain Edition · 2026</div>
+  <h1>Business Case Thinking Playbook</h1>
+  <p>A world-class training manual for structured problem solving in Product, Strategy, Consulting, and Revolut-style interviews. Learn to think recursively, communicate like a partner, and solve like a McKinsey EM.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">Recursive MECE</span>
+    <span class="hero-tag">Issue & Hypothesis Trees</span>
+    <span class="hero-tag">Revolut Format</span>
+    <span class="hero-tag">Full Walkthroughs</span>
+    <span class="hero-tag">40 Practice Cases</span>
+    <span class="hero-tag">Fintech · Big Tech · Consumer</span>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 0 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch0">
+  <div class="chapter-number">Chapter 00</div>
+  <h2>How To Use This Book</h2>
+  <div class="chapter-subtitle">A training manual, not a cheat sheet. Read sequentially first, then use as a reference.</div>
+
+  <p>Most case prep material teaches you <em>what to say</em>. This playbook teaches you <em>how to think</em>. There is a profound difference. A candidate who has memorized frameworks will collapse under an unusual prompt. A candidate who has internalized recursive structured thinking will handle any variant the interviewer throws.</p>
+
+  <div class="box box-concept">
+    <div class="box-label">Core Philosophy</div>
+    <strong>The goal is not to memorize Issue Trees. The goal is to develop the mental reflex of MECE decomposition under pressure — so that the tree emerges from your reasoning, not from your memory.</strong>
+  </div>
+
+  <h3>Who This Is For</h3>
+  <div class="grid-2">
+    <div class="card"><div class="card-title">Product Managers</div>Revolut PM, Google PM, Paytm PM, CRED PM interviews. Strategy rounds. Leadership presentations.</div>
+    <div class="card"><div class="card-title">Consultants</div>McKinsey, Bain, BCG first-round and final-round case interviews. Problem-led case format.</div>
+    <div class="card"><div class="card-title">Strategy Roles</div>Corp Dev, Strategy & Ops, Growth, BizOps at any tier-1 company.</div>
+    <div class="card"><div class="card-title">Founders & Operators</div>Investor conversations, board decks, strategic planning cycles requiring executive communication.</div>
+  </div>
+
+  <h3>How To Read It</h3>
+  <ol class="steps">
+    <li><strong>Chapters 1–2:</strong> Read once, slowly. These are the cognitive foundation. Understand Recursive MECE before anything else.</li>
+    <li><strong>Chapters 3–5:</strong> Study the tree types. Then practice drawing each from scratch on paper.</li>
+    <li><strong>Chapter 6:</strong> Memorize the canonical business equations. One per sitting.</li>
+    <li><strong>Chapters 7–8:</strong> Use as reference. Do not memorize — internalize.</li>
+    <li><strong>Chapters 9–12:</strong> Read each walkthrough as if you are the candidate. Pause at each phase and write your own answer before reading mine.</li>
+    <li><strong>Chapter 14:</strong> Practice 2 cases per day. Record yourself. Review for structure, not content.</li>
+  </ol>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 1 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch1">
+  <div class="chapter-number">Chapter 01</div>
+  <h2>Recursive MECE Thinking</h2>
+  <div class="chapter-subtitle">The cognitive operating system behind every great consultant, PM, and strategist.</div>
+
+  <h3>What Is MECE?</h3>
+  <p><strong>MECE</strong> = Mutually Exclusive, Collectively Exhaustive. A principle attributed to Barbara Minto (McKinsey, 1970s). It is not a framework. It is a discipline of thought.</p>
+  <div class="grid-2">
+    <div class="box box-concept">
+      <div class="box-label">Mutually Exclusive</div>
+      No two branches overlap. If "Price" and "Perceived Value" are both branches, you have a problem — price affects perceived value. Collapse them or redefine the split.
+    </div>
+    <div class="box box-success">
+      <div class="box-label">Collectively Exhaustive</div>
+      The branches together cover the entire problem space. If you decompose revenue into "existing customers" and miss "new customers," your tree has a hole.
+    </div>
+  </div>
+
+  <h3>Why "Recursive"?</h3>
+  <p>A single MECE split is just a framework. <strong>Recursive MECE</strong> is applying the principle at every level of decomposition — the root problem, each branch, each sub-branch — until you reach an actionable leaf node.</p>
+
+  <div class="box box-warning">
+    <div class="box-label">Critical Insight</div>
+    Decomposition stops at three conditions: (1) the diagnosis is <em>actionable</em> — you can own and execute a fix; (2) <em>ownership shifts</em> — the problem now belongs to another function (e.g., Engineering, Legal); (3) <em>additional decomposition no longer improves decision quality</em> — you are splitting for the sake of splitting.
+  </div>
+
+  <h3>The Recursive MECE Model</h3>
+  <pre class="ascii">
+PROBLEM STATEMENT
+       │
+       ▼
+  CLARIFY ──────────────────────────────────────┐
+  (What exactly are we solving?                  │
+   What does success look like?                  │
+   What is in / out of scope?)                   │
+       │                                         │
+       ▼                                         │
+  PROBLEM MAP (Issue Tree)                       │
+  (MECE decomposition of the problem space)      │
+       │                                         │
+       ▼                                         │
+  PRIORITIZE ONE BRANCH                          │
+  (Highest impact × most likely root cause)      │
+       │                                         │
+       ▼                                         │
+  HYPOTHESIS TREE                                │
+  (Structured guesses about WHY)                 │
+       │                                         │
+       ▼                                         │
+  VALIDATE / INVESTIGATE                         │
+  (What data would confirm or reject each?)      │
+       │                                         │
+       ▼                                    NOT ACTIONABLE
+  ACTIONABLE DIAGNOSIS? ─────────────────────────┘
+       │ YES
+       ▼
+  SOLUTION TREE
+  (MECE decomposition of possible solutions)
+       │
+       ▼
+  DECISION MATRIX
+  (Prioritize solutions by impact, feasibility, speed)
+       │
+       ▼
+  RECOMMENDATION (Pyramid Principle)
+  └── Top Line: Clear answer first
+  └── Evidence: 3 supporting reasons
+  └── Detail: Data behind each reason
+       │
+       ▼
+  METRICS  →  RISKS  →  NEXT STEPS
+</pre>
+
+  <h3>Why Each Layer Exists</h3>
+  <table>
+    <tr><th>Layer</th><th>Question It Answers</th><th>Output</th></tr>
+    <tr><td>Clarify</td><td>What problem are we actually solving?</td><td>Agreed scope, metric, timeline</td></tr>
+    <tr><td>Issue Tree</td><td>What could be causing this? (exhaustive)</td><td>MECE problem map</td></tr>
+    <tr><td>Prioritize</td><td>Where should we look first?</td><td>1–2 priority branches</td></tr>
+    <tr><td>Hypothesis Tree</td><td>Why might this specific branch be the cause?</td><td>Testable hypotheses</td></tr>
+    <tr><td>Validate</td><td>What data confirms or kills each hypothesis?</td><td>Data request list</td></tr>
+    <tr><td>Solution Tree</td><td>What could we do about it?</td><td>Solution options</td></tr>
+    <tr><td>Decision Matrix</td><td>Which solution should we recommend?</td><td>Ranked recommendation</td></tr>
+    <tr><td>Metrics + Risks</td><td>How do we know if it worked? What could go wrong?</td><td>Success dashboard + risk map</td></tr>
+  </table>
+
+  <h3>Common MECE Mistakes</h3>
+  <ul class="checklist cross">
+    <li>Splitting "Revenue" into "Online Revenue" and "Mobile Revenue" — these overlap (mobile IS online)</li>
+    <li>Splitting "Churn" into "Voluntary" and "High-Value Customer Churn" — second is a subset of first</li>
+    <li>Building a tree with 7+ branches at the same level — signals poor categorization</li>
+    <li>Jumping to solutions before completing the Issue Tree — kills diagnostic credibility</li>
+    <li>Stopping decomposition too early — leaving actionability unclear</li>
+  </ul>
+
+  <div class="summary">
+    <h4>Chapter Summary</h4>
+    <ul>
+      <li>MECE = no overlap, no gaps</li>
+      <li>Recursive = apply MECE at every level, not just the top</li>
+      <li>Stop decomposing when: actionable, ownership shifts, or no new insight</li>
+      <li>The full model: Clarify → Issue Tree → Prioritize → Hypothesize → Validate → Solve → Decide → Recommend → Metrics</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 2 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch2">
+  <div class="chapter-number">Chapter 02</div>
+  <h2>The Master Framework</h2>
+  <div class="chapter-subtitle">Issue Tree vs. Hypothesis Tree vs. Solution Tree — when to use each, why they're different, and how to transition.</div>
+
+  <div class="box box-danger">
+    <div class="box-label">Most Candidates Get This Wrong</div>
+    Issue Trees, Hypothesis Trees, and Solution Trees are NOT interchangeable. They answer different questions at different stages. Using the wrong tool at the wrong moment — e.g., jumping to a Solution Tree before completing the Issue Tree — is a red flag to trained interviewers.
+  </div>
+
+  <h3>The Three Trees Compared</h3>
+  <table>
+    <tr><th>Tree Type</th><th>Core Question</th><th>Stage</th><th>Nature</th><th>Revolut Signal</th></tr>
+    <tr>
+      <td><strong>Issue Tree</strong></td>
+      <td>What could be causing this?</td>
+      <td>Diagnosis</td>
+      <td>Exhaustive, neutral — no judgment yet</td>
+      <td><span class="signal signal-high">Structure</span></td>
+    </tr>
+    <tr>
+      <td><strong>Hypothesis Tree</strong></td>
+      <td>Why do I think this specific branch is the root cause?</td>
+      <td>Investigation</td>
+      <td>Directional — you commit to a belief and test it</td>
+      <td><span class="signal signal-high">Analytical</span></td>
+    </tr>
+    <tr>
+      <td><strong>Solution Tree</strong></td>
+      <td>What could we do about the confirmed root cause?</td>
+      <td>Synthesis</td>
+      <td>Creative + structured — MECE options</td>
+      <td><span class="signal signal-high">Judgement</span></td>
+    </tr>
+  </table>
+
+  <h3>When To Transition Between Trees</h3>
+  <pre class="ascii">
+  ISSUE TREE ──────────────────────────────────────────►
+  "What buckets cover the               Transition when:
+   entire problem?"                     → You have 3-5 MECE branches
+                                        → You can prioritize 1-2 branches
+                                        → Interviewer says "focus there"
+                                                 │
+                                                 ▼
+              HYPOTHESIS TREE ─────────────────────────►
+              "Given I'm looking here,   Transition when:
+               what do I believe is       → A hypothesis is confirmed by data
+               happening and why?"        → Interviewer provides a data point
+                                          → You have enough to infer root cause
+                                                 │
+                                                 ▼
+                         SOLUTION TREE ──────────────────►
+                         "Now I know the   Transition when:
+                          root cause —      → Recommendations made
+                          what are my       → Prioritized and decision-matrix'd
+                          MECE options?"
+</pre>
+
+  <h3>The Transition Script</h3>
+  <div class="dialogue">
+    <span class="label">ISSUE → HYPOTHESIS TRANSITION</span>
+    <span class="candidate">Candidate: "I've mapped the problem into three MECE buckets: acquisition, monetization, and retention. Based on what you shared — that new user signups are flat but existing user spending has dropped — I'd like to prioritize the monetization and retention branches. My hypothesis is that the drop is driven by a combination of wallet consolidation behavior and reduced frequency of high-value transactions. Can I walk you through my reasoning on both?"</span>
+    <br><br>
+    <span class="label">HYPOTHESIS → SOLUTION TRANSITION</span>
+    <span class="candidate">Candidate: "The data you've shared suggests the primary driver is reduced transaction frequency among 6–18 month users — not pricing, not product gaps. So the root cause appears to be habituated disengagement rather than a value problem. With that diagnosis, I'd like to move to solutions. I see three MECE categories of response: re-engagement nudges, product habit loops, and monetization surface expansion. Shall I walk through each?"</span>
+  </div>
+
+  <div class="summary">
+    <h4>Chapter Summary</h4>
+    <ul>
+      <li>Issue Tree = exhaustive diagnosis (what buckets cover the space)</li>
+      <li>Hypothesis Tree = directional investigation (what do I believe and why)</li>
+      <li>Solution Tree = MECE options post-diagnosis (what can we do)</li>
+      <li>Transition signals: data received, branch confirmed, interviewer nudge</li>
+      <li>Never jump to solutions before completing the issue map</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 3 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch3">
+  <div class="chapter-number">Chapter 03</div>
+  <h2>Issue Trees — Complete Guide</h2>
+  <div class="chapter-subtitle">How to build, validate, and use MECE issue trees for any business problem.</div>
+
+  <h3>Concept</h3>
+  <p>An Issue Tree is a visual decomposition of a problem into its exhaustive, non-overlapping components. Think of it as the map of the problem space before you start navigating.</p>
+
+  <h3>Why It Matters</h3>
+  <p>Without an issue tree, you are conducting a guided tour of your assumptions, not a rigorous diagnosis. The issue tree forces completeness — it prevents you from spending 20 minutes on a branch that contributes 5% of the problem while ignoring the branch that drives 80%.</p>
+
+  <h3>The 3-Step Build Process</h3>
+  <ol class="steps">
+    <li><strong>Identify the root metric:</strong> What exactly has changed? Revenue, DAU, conversion rate, margin? Be specific. "Revenue is down" and "Revenue per user is down among 18–25 cohort" are very different problems.</li>
+    <li><strong>Apply a MECE split:</strong> What are the exhaustive, non-overlapping components of that metric? Use business identities (Revenue = Volume × Price), user journey stages, or operational categories.</li>
+    <li><strong>Recurse into each branch:</strong> For each top-level branch, ask: can this be further decomposed MECEly? Stop when leaves are actionable or owned.</li>
+  </ol>
+
+  <h3>The Revenue Issue Tree (Universal)</h3>
+  <pre class="ascii">
+REVENUE DECLINED
+├── Volume Problem
+│   ├── Fewer new customers (Acquisition)
+│   │   ├── Top of funnel (Traffic/Awareness)
+│   │   └── Conversion funnel (Activation)
+│   └── Fewer transactions from existing customers
+│       ├── Reduced frequency (Engagement)
+│       └── Customer loss (Retention/Churn)
+└── Value Problem
+    ├── Lower price per transaction
+    │   ├── Pricing change
+    │   └── Product/plan mix shift (downgrade)
+    └── Lower basket/spend per transaction
+        ├── User behavior change
+        └── Product offering gap
+</pre>
+
+  <div class="box box-concept">
+    <div class="box-label">The Business Identity Principle</div>
+    The most reliable MECE splits come from mathematical identities: <strong>Revenue = Customers × Frequency × Revenue per Transaction</strong>. Identities are MECE by construction — they multiply together to give exactly the metric, no overlap, no gap.
+  </div>
+
+  <h3>Issue Tree: Profitability (Universal)</h3>
+  <pre class="ascii">
+PROFITABILITY PROBLEM
+├── Revenue Too Low (see Revenue tree)
+└── Costs Too High
+    ├── Fixed Costs
+    │   ├── People costs (headcount × comp)
+    │   ├── Infrastructure (servers, offices)
+    │   └── Amortized R&D / Licenses
+    └── Variable Costs
+        ├── Cost of goods sold / per-transaction cost
+        │   ├── Payment processing fees
+        │   └── Fulfillment / ops cost per unit
+        └── Customer acquisition cost
+            ├── Paid channels (CAC per channel)
+            └── Organic / referral efficiency
+</pre>
+
+  <h3>Issue Tree: Churn</h3>
+  <pre class="ascii">
+CHURN INCREASED
+├── Voluntary Churn (User chose to leave)
+│   ├── Value problem — product no longer solves the job
+│   │   ├── Use case no longer relevant (life event)
+│   │   └── Competitive alternative is better
+│   ├── Price problem — willingness to pay decreased
+│   └── Experience problem — friction or dissatisfaction
+└── Involuntary Churn (User failed, not left)
+    ├── Payment failure (card expiry, declined)
+    └── Technical failure (bugs, platform issues)
+</pre>
+
+  <h3>Issue Tree: Growth Stall</h3>
+  <pre class="ascii">
+GROWTH STALLED
+├── Acquisition Problem
+│   ├── Awareness gap (top of funnel dried up)
+│   │   ├── Channel saturation
+│   │   └── Product-market fit erosion
+│   └── Conversion gap (traffic but no signups)
+│       ├── Onboarding friction
+│       └── Value proposition unclear
+├── Activation Problem
+│   └── Users sign up but don't reach "aha moment"
+│       ├── Setup friction too high
+│       └── Time-to-value too long
+└── Retention Problem
+    ├── Early churn (0–30 days)
+    └── Late churn (30+ days)
+</pre>
+
+  <h3>When NOT To Use An Issue Tree</h3>
+  <ul class="checklist cross">
+    <li>When the root cause is already known — skip to the Solution Tree</li>
+    <li>When the problem is operational execution (not diagnosis) — use a project plan instead</li>
+    <li>When time is under 2 minutes — verbalize the structure instead of drawing</li>
+  </ul>
+
+  <h3>Interview Script: Building An Issue Tree Out Loud</h3>
+  <div class="dialogue">
+    <span class="label">INTERVIEWER</span>
+    <span class="interviewer">Revolut's revenue has declined 18% quarter-on-quarter. How would you approach this?</span>
+    <br><br>
+    <span class="label">CANDIDATE (WRONG WAY)</span>
+    <span class="candidate" style="color:#F38BA8;">I think we should improve the onboarding flow and launch a referral program...</span>
+    <br><br>
+    <span class="label">CANDIDATE (RIGHT WAY)</span>
+    <span class="candidate">Before I jump to solutions, I'd like to make sure we're solving the right problem. Revenue decline can have very different root causes, so I want to build a structured map first. Mind if I take 30 seconds to structure my thinking?
+
+[pause]
+
+I'd think about Revolut's revenue through two MECE lenses: a volume problem or a value problem. Volume means fewer transactions or users. Value means the same transactions at lower revenue per unit.
+
+Within volume: the drop could be fewer new customers joining, or fewer transactions from existing users — driven either by reduced frequency or outright churn.
+
+Within value: it could be a pricing change, a plan downgrade trend, or a lower spend per transaction.
+
+Before I prioritize which branch to investigate, could you share whether the decline is coming from a specific user cohort, product line, or geography? That would help me focus faster."</span>
+  </div>
+
+  <div class="summary">
+    <h4>Key Takeaways</h4>
+    <ul>
+      <li>Issue Trees are diagnostic maps — build before solving</li>
+      <li>Use mathematical identities as the MECE backbone</li>
+      <li>Always ask for data to prioritize which branch to investigate</li>
+      <li>Stop decomposing when leaves are actionable or owned by another function</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 4 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch4">
+  <div class="chapter-number">Chapter 04</div>
+  <h2>Hypothesis Trees</h2>
+  <div class="chapter-subtitle">The art of directional investigation — committing to a belief and testing it rigorously.</div>
+
+  <h3>Concept</h3>
+  <p>A Hypothesis Tree is a tree of structured guesses about the cause of a problem. Unlike an Issue Tree (neutral, exhaustive), a Hypothesis Tree is <em>directional</em> — you stake a claim and design validation tests for it.</p>
+
+  <div class="box box-concept">
+    <div class="box-label">Mental Model</div>
+    Think of the Hypothesis Tree as the scientific method applied to business. You're not exploring endlessly — you're generating specific, falsifiable claims and ordering them by probability and testability.
+  </div>
+
+  <h3>How To Build A Hypothesis Tree</h3>
+  <ol class="steps">
+    <li><strong>State the focal hypothesis:</strong> "I believe [metric X] declined because [specific mechanism Y]." One sentence. Falsifiable.</li>
+    <li><strong>Decompose into supporting hypotheses:</strong> What three things would need to be true for your main hypothesis to hold?</li>
+    <li><strong>For each: define a validation question:</strong> "What data would confirm or reject this sub-hypothesis?"</li>
+    <li><strong>Prioritize by probability × testability:</strong> Go after the sub-hypothesis that is most likely AND cheapest to test first.</li>
+  </ol>
+
+  <h3>Worked Example: Revolut Engagement Drop</h3>
+  <div class="box box-warning">
+    <div class="box-label">Scenario</div>
+    Revolut's weekly active users have dropped 12% among users who have been on the platform for 6–18 months. New user acquisition is healthy.
+  </div>
+
+  <pre class="ascii">
+FOCAL HYPOTHESIS: "The drop is driven by habituated disengagement — 
+users have stopped making Revolut their primary spending card."
+
+├── H1: Primary card displacement
+│   ├── Supporting: Avg transactions/week down for this cohort
+│   ├── Supporting: Competitor card usage up in same period
+│   └── Validation: Cohort transaction frequency trend / card-on-file data
+│
+├── H2: Use case obsolescence
+│   ├── Supporting: Travel spend (Revolut's core use case) down due to macro
+│   ├── Supporting: FX transaction volume declined
+│   └── Validation: Breakdown of transaction types for this cohort
+│
+└── H3: Product experience degradation
+    ├── Supporting: CSAT / NPS drop for 6-18m cohort
+    ├── Supporting: Support ticket volume increase
+    └── Validation: In-app satisfaction scores, support data by tenure
+</pre>
+
+  <h3>How To Ask For Data In An Interview</h3>
+  <div class="dialogue">
+    <span class="label">CANDIDATE</span>
+    <span class="candidate">"To validate H1 — that this is a primary card displacement issue — the most important data point would be the average weekly transaction count trend for 6–18 month users over the last 8 weeks. If frequency has dropped, that confirms disengagement. If frequency is flat but spend per transaction is lower, it suggests they're still using Revolut but for smaller purchases — which points more toward H2 or a budget compression macro effect. Do you have that data available?"</span>
+  </div>
+
+  <h3>Worked Example: Instagram Revenue Decline</h3>
+  <pre class="ascii">
+FOCAL HYPOTHESIS: "Instagram ad revenue declined because advertiser 
+CPM efficiency has dropped, not because of reduced ad inventory."
+
+├── H1: Audience quality degradation
+│   ├── Engagement rates down → ad click-through rates declining
+│   ├── Algorithm shift reduced time-in-feed for high-intent users
+│   └── Validation: CTR trend, engagement/reach ratio, session depth data
+│
+├── H2: Targeting signal loss (privacy changes)
+│   ├── iOS ATT impact reduced addressable audience for retargeting
+│   ├── Advertiser bid efficiency dropped without deterministic targeting
+│   └── Validation: % of iOS users opted in, advertiser ROAS trend
+│
+└── H3: Competitive CPM compression
+    ├── TikTok and YouTube Shorts taking brand budgets
+    ├── Advertiser auction competition reduced
+    └── Validation: Market share of digital ad spend, auction density data
+</pre>
+
+  <div class="summary">
+    <h4>Key Takeaways</h4>
+    <ul>
+      <li>Hypothesis Trees are directional — you commit to a belief</li>
+      <li>Each hypothesis must be falsifiable: "what data would kill this?"</li>
+      <li>Prioritize by probability × testability, not conviction</li>
+      <li>Always ask for specific data — not generic "can you share metrics?"</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 5 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch5">
+  <div class="chapter-number">Chapter 05</div>
+  <h2>Decision Trees & Matrices</h2>
+  <div class="chapter-subtitle">How to prioritize solutions, present trade-offs, and make defensible recommendations.</div>
+
+  <h3>Decision Matrix: Impact × Effort</h3>
+  <p>The fastest way to prioritize 4+ solutions. Map each to a 2×2 and recommend the top-right quadrant first.</p>
+
+  <pre class="ascii">
+         HIGH IMPACT
+              │
+    ┌─────────┼─────────┐
+    │         │         │
+    │  INVEST │  QUICK  │
+    │  DEEPLY │   WINS  │◄── RECOMMEND FIRST
+    │         │         │
+HIGH────────────────────────LOW
+EFFORT       │         EFFORT
+    │         │         │
+    │  AVOID  │  FILL   │
+    │         │  LATER  │
+    │         │         │
+    └─────────┼─────────┘
+              │
+         LOW IMPACT
+</pre>
+
+  <h3>RICE Framework</h3>
+  <div class="equation">
+    <div class="eq-label">RICE Score</div>
+    <div class="eq-main">RICE = (Reach × Impact × Confidence) / Effort</div>
+    <div class="eq-sub">
+      Reach: users affected per quarter (e.g., 500K)<br>
+      Impact: qualitative scale (0.25 / 0.5 / 1 / 2 / 3)<br>
+      Confidence: % certainty in estimates (80% = 0.8)<br>
+      Effort: person-weeks to build and launch
+    </div>
+  </div>
+
+  <h3>RICE Example: Revolut Feature Prioritization</h3>
+  <table>
+    <tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort (weeks)</th><th>RICE Score</th><th>Priority</th></tr>
+    <tr><td>Push notification re-engagement</td><td>2M</td><td>1</td><td>0.8</td><td>2</td><td>800,000</td><td><span class="signal signal-high">#1</span></td></tr>
+    <tr><td>Cashback loyalty tier</td><td>500K</td><td>2</td><td>0.6</td><td>8</td><td>75,000</td><td><span class="signal signal-med">#3</span></td></tr>
+    <tr><td>Spending insights AI</td><td>1M</td><td>1</td><td>0.5</td><td>12</td><td>41,667</td><td><span class="signal signal-low">#4</span></td></tr>
+    <tr><td>Referral bonus revival</td><td>800K</td><td>1.5</td><td>0.7</td><td>3</td><td>280,000</td><td><span class="signal signal-high">#2</span></td></tr>
+  </table>
+
+  <h3>ICE Framework (Faster, Less Rigorous)</h3>
+  <div class="equation">
+    <div class="eq-label">ICE Score</div>
+    <div class="eq-main">ICE = Impact + Confidence + Ease</div>
+    <div class="eq-sub">
+      Each scored 1–10. ICE score = simple sum.<br>
+      Use when: quick prioritization, early discovery, rough triage.<br>
+      Limit: subjective, can be gamed. Prefer RICE for investment decisions.
+    </div>
+  </div>
+
+  <h3>Weighted Scoring Matrix (Executive Decisions)</h3>
+  <table>
+    <tr><th>Criteria</th><th>Weight</th><th>Option A: Cashback</th><th>Option B: Credit</th><th>Option C: Investments</th></tr>
+    <tr><td>Revenue Impact</td><td>40%</td><td>7 → 2.8</td><td>9 → 3.6</td><td>6 → 2.4</td></tr>
+    <tr><td>Regulatory Complexity</td><td>25%</td><td>2 → 0.5</td><td>8 → 2.0</td><td>7 → 1.75</td></tr>
+    <tr><td>User Demand Signal</td><td>20%</td><td>8 → 1.6</td><td>6 → 1.2</td><td>9 → 1.8</td></tr>
+    <tr><td>Strategic Fit</td><td>15%</td><td>7 → 1.05</td><td>8 → 1.2</td><td>9 → 1.35</td></tr>
+    <tr><td><strong>Total</strong></td><td>100%</td><td><strong>5.95</strong></td><td><strong>8.0</strong></td><td><strong>7.3</strong></td></tr>
+  </table>
+
+  <div class="box box-success">
+    <div class="box-label">Interview Move</div>
+    Never present a decision matrix without narrating it: "The reason Credit scores highest despite regulatory complexity is that its revenue impact is nearly double the others, and with 40% weight on revenue, no other factor can compensate. I'd recommend Credit as the primary bet with Cashback as the parallel quick-win."
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 6 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch6">
+  <div class="chapter-number">Chapter 06</div>
+  <h2>Business Equations Library</h2>
+  <div class="chapter-subtitle">Canonical equations for every business model. These are your diagnostic starting points.</div>
+
+  <div class="equation">
+    <div class="eq-label">Universal Revenue Identity</div>
+    <div class="eq-main">Revenue = Customers × Frequency × Revenue per Transaction</div>
+    <div class="eq-sub">
+      The foundational equation. Every other equation is a specialization of this.<br>
+      Use for: any P&amp;L conversation, any revenue decline case, any growth strategy discussion.
+    </div>
+  </div>
+
+  <div class="equation">
+    <div class="eq-label">Funnel / E-Commerce Revenue</div>
+    <div class="eq-main">Revenue = Traffic × CVR × AOV × Purchase Frequency</div>
+    <div class="eq-sub">
+      Traffic: sessions/visitors<br>
+      CVR: conversion rate (visits → purchase)<br>
+      AOV: average order value<br>
+      Purchase Frequency: orders per customer per period<br><br>
+      Use for: Amazon, Flipkart, D2C brands, Paytm Mall, any e-commerce case.
+    </div>
+  </div>
+
+  <div class="equation">
+    <div class="eq-label">Fintech / Payments Revenue</div>
+    <div class="eq-main">Revenue = (Transaction Volume × Take Rate) + (Subscriptions × ARPU) + (Lending Spread × Book)</div>
+    <div class="eq-sub">
+      Transaction Volume: total GMV processed<br>
+      Take Rate: % of GMV captured as revenue (interchange, FX spread, platform fee)<br>
+      Subscriptions: Premium/Metal plan users × monthly fee<br>
+      Lending Spread: (loan yield - cost of funds) × loan book size<br><br>
+      Use for: Revolut, Paytm, Stripe, Razorpay, CRED cases.
+    </div>
+  </div>
+
+  <div class="equation">
+    <div class="eq-label">Advertising Revenue (Meta / Google)</div>
+    <div class="eq-main">Revenue = DAU × Sessions/DAU × Ads/Session × CPM / 1000</div>
+    <div class="eq-sub">
+      DAU: daily active users<br>
+      Sessions per DAU: how often users open the app<br>
+      Ads per session: ad load (number of ads shown per session)<br>
+      CPM: cost per 1,000 impressions<br><br>
+      Use for: Instagram, YouTube, TikTok, Twitter/X, news apps.
+    </div>
+  </div>
+
+  <div class="equation">
+    <div class="eq-label">Subscription Revenue (Netflix / Spotify)</div>
+    <div class="eq-main">Revenue = (Subscribers × ARPU) — Churn Revenue Loss + Expansion Revenue</div>
+    <div class="eq-sub">
+      Subscribers: total paying subscribers<br>
+      ARPU: average revenue per user per month<br>
+      Churn Revenue Loss: churned users × their ARPU<br>
+      Expansion Revenue: upsells to higher plans<br><br>
+      Key lever: MRR = (New MRR + Expansion MRR) - Churned MRR
+    </div>
+  </div>
+
+  <div class="equation">
+    <div class="eq-label">Marketplace Revenue (Uber / Airbnb)</div>
+    <div class="eq-main">Revenue = GMV × Take Rate = (Transactions × Avg. Transaction Value) × Take Rate</div>
+    <div class="eq-sub">
+      GMV: gross merchandise value (total value flowing through platform)<br>
+      Take Rate: % captured as platform revenue<br>
+      Transactions = Supply × Utilization Rate × Avg. Bookings per Unit<br><br>
+      Profitability: Contribution Margin = Revenue - (Driver incentives + Ops support + Payment processing)
+    </div>
+  </div>
+
+  <div class="equation">
+    <div class="eq-label">SaaS Revenue</div>
+    <div class="eq-main">ARR = (Customers × ARPC) + Net Revenue Retention</div>
+    <div class="eq-sub">
+      ARPC: average revenue per customer per year<br>
+      NRR = (Starting ARR + Expansion - Contraction - Churn) / Starting ARR<br>
+      NRR &gt; 100% = growing even with zero new customers<br><br>
+      CAC Payback Period = CAC / (ARPC × Gross Margin %)
+    </div>
+  </div>
+
+  <div class="equation">
+    <div class="eq-label">Lending Revenue</div>
+    <div class="eq-main">Revenue = Loan Book × Net Interest Margin — Credit Losses</div>
+    <div class="eq-sub">
+      Loan Book: total outstanding loans<br>
+      NIM: lending rate - cost of funds<br>
+      Credit Losses: default rate × loss-given-default × loan book<br><br>
+      Risk-adjusted return: (NIM × Book) - (Default Rate × LGD × Book)
+    </div>
+  </div>
+
+  <h3>Profitability Equation (Universal)</h3>
+  <div class="equation">
+    <div class="eq-label">Profitability</div>
+    <div class="eq-main">Profit = Revenue - (Fixed Costs + Variable Costs)</div>
+    <div class="eq-sub">
+      Unit Economics: Contribution Margin = Revenue per unit - Variable cost per unit<br>
+      Break-even Volume = Fixed Costs / Contribution Margin per unit<br>
+      LTV:CAC Ratio — should be &gt;3x for sustainable growth<br>
+      Payback Period — should be &lt;12 months for consumer fintech
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 7 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch7">
+  <div class="chapter-number">Chapter 07</div>
+  <h2>Issue Tree Library — 20 Reusable MECE Trees</h2>
+  <div class="chapter-subtitle">Draw from these in interviews. Adapt — never copy verbatim.</div>
+
+  <h4>1. Acquisition / Growth</h4>
+  <pre class="ascii">
+ACQUISITION PROBLEM
+├── Awareness Gap (Top of Funnel)
+│   ├── Brand recognition too low (new market)
+│   ├── Channel reach insufficient
+│   └── Message not resonating (wrong ICP)
+└── Conversion Gap (Bottom of Funnel)
+    ├── Onboarding friction (KYC, setup time)
+    ├── Value not clear at signup moment
+    └── Trust barrier (new fintech brand)
+</pre>
+
+  <h4>2. Retention</h4>
+  <pre class="ascii">
+RETENTION PROBLEM
+├── Voluntary Churn
+│   ├── Job-to-be-done no longer applies (life change)
+│   ├── Better alternative found (competitive switch)
+│   └── Experience frustration (bugs, poor support)
+└── Involuntary Churn
+    ├── Payment failure (card expired, declined)
+    └── Technical/access failure
+</pre>
+
+  <h4>3. Engagement / Activity</h4>
+  <pre class="ascii">
+ENGAGEMENT DECLINED
+├── Frequency Problem (opening app less)
+│   ├── No habit trigger / push notification off
+│   ├── No new value signal to return for
+│   └── Competing app taking habit slot
+└── Depth Problem (doing less per session)
+    ├── Discovery failure (feature not found)
+    ├── Feature no longer relevant to user stage
+    └── Friction inside session (load time, UX)
+</pre>
+
+  <h4>4. Monetization</h4>
+  <pre class="ascii">
+MONETIZATION PROBLEM
+├── Conversion to Paid Too Low
+│   ├── Value of paid tier not communicated
+│   ├── Price point too high relative to perceived value
+│   └── Free tier too generous (no upgrade trigger)
+└── ARPU Too Low Among Paid Users
+    ├── Users on wrong (lower) plan
+    ├── Low engagement with premium features
+    └── Pricing architecture suboptimal (missing middle tier)
+</pre>
+
+  <h4>5. Marketplace Supply</h4>
+  <pre class="ascii">
+SUPPLY PROBLEM (AIRBNB / UBER)
+├── Not Enough Hosts/Drivers (Stock)
+│   ├── Awareness: don't know they can earn
+│   ├── Barriers: onboarding friction, asset requirements
+│   └── Economics: earnings not compelling vs. alternatives
+└── Available Supply Underutilized (Flow)
+    ├── Pricing algorithm not optimizing for utilization
+    ├── Demand-supply mismatch (geography / time)
+    └── Host/driver quality issues reducing demand
+</pre>
+
+  <h4>6. Customer Experience / NPS Drop</h4>
+  <pre class="ascii">
+NPS / CSAT DECLINED
+├── Product Experience
+│   ├── Core job not done well (latency, errors, accuracy)
+│   ├── New features causing confusion
+│   └── UI/UX regression
+└── Support / Operational Experience
+    ├── Resolution time too long
+    ├── Wrong resolution (issue not actually fixed)
+    └── Communication quality poor
+</pre>
+
+  <h4>7. Market Entry</h4>
+  <pre class="ascii">
+SHOULD WE ENTER MARKET X?
+├── Market Attractiveness
+│   ├── Size (TAM / SAM)
+│   ├── Growth rate
+│   └── Competitive intensity (Porter's)
+├── Our Fit
+│   ├── Competitive advantage transfer
+│   ├── Regulatory / compliance barriers
+│   └── Operational / unit economics viability
+└── Entry Strategy
+    ├── Build (organic)
+    ├── Buy (M&A)
+    └── Partner (JV / licensing)
+</pre>
+
+  <h4>8. Cost Reduction</h4>
+  <pre class="ascii">
+COSTS TOO HIGH
+├── Structural (Fixed) Costs
+│   ├── Headcount above revenue curve
+│   ├── Office / infrastructure overcapacity
+│   └── License / vendor overhead
+└── Variable (Per-Unit) Costs
+    ├── COGS too high per transaction
+    │   ├── Processing fees (payment rails)
+    │   └── Fulfillment / ops per unit
+    └── CAC too high
+        ├── Paid channel efficiency dropping
+        └── Organic / referral underdeveloped
+</pre>
+
+  <h4>9. Fraud / Trust & Safety</h4>
+  <pre class="ascii">
+FRAUD INCREASED
+├── Identity Fraud
+│   ├── Account takeover (credentials stolen)
+│   └── Synthetic identity (fake KYC)
+├── Transaction Fraud
+│   ├── Card-not-present fraud
+│   └── Friendly fraud (false dispute)
+└── Platform Abuse
+    ├── Promotion / bonus abuse (referral gaming)
+    └── Money laundering / structuring
+</pre>
+
+  <h4>10. International Expansion</h4>
+  <pre class="ascii">
+INTERNATIONAL EXPANSION FAILING
+├── Demand Problem (users don't want it)
+│   ├── Product not localized (language, currency, UX)
+│   └── Local competitor entrenched with better fit
+├── Supply / Operations Problem
+│   ├── Local banking / payment rails not integrated
+│   └── Support capacity insufficient for timezone
+└── Regulatory Problem
+    ├── Licensing not obtained
+    └── Compliance requirements not met (AML, KYC)
+</pre>
+
+  <p style="color:var(--muted); font-size:13px; margin-top:20px;">
+    <em>Trees 11–20 (Payments, Platform, Engineering Productivity, Hiring, Process, Pricing, Support, Compliance, Creator Economy, SaaS) follow the same structure. Practice building these yourself using the MECE identity principle.</em>
+  </p>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 8 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch8">
+  <div class="chapter-number">Chapter 08</div>
+  <h2>Consulting Communication</h2>
+  <div class="chapter-subtitle">Exactly what to say — and what never to say — in a structured business interview.</div>
+
+  <div class="box box-concept">
+    <div class="box-label">The Pyramid Principle (Barbara Minto)</div>
+    Always lead with your conclusion. Then give three supporting arguments. Then evidence. Never bury the recommendation at the end. In a 20-minute case, the interviewer should know your answer by minute 18, not minute 25.
+  </div>
+
+  <h3>Phase Scripts — Word For Word</h3>
+
+  <h4>Opening / Clarification (3–5 mins)</h4>
+  <div class="dialogue">
+    <span class="label">INSTEAD OF: "Can you tell me more?"</span>
+    <span class="candidate">SAY: "Before I structure the problem, I'd like to clarify three things to make sure I'm solving the right problem. First — when you say revenue is down, is that absolute revenue or revenue per user? Second — is this a recent phenomenon (last 4 weeks) or a trend over multiple quarters? And third — are there specific geographies or product lines where the decline is concentrated? These three will determine which branch of my issue tree to prioritize."</span>
+  </div>
+
+  <h4>Transitioning Into Structure</h4>
+  <div class="dialogue">
+    <span class="label">INSTEAD OF: "Revenue has three drivers."</span>
+    <span class="candidate">SAY: "I'd like to structure this problem before diving into solutions. I typically think about revenue problems through two MECE lenses: a volume problem — where fewer transactions are happening — and a value problem — where the same transactions generate less revenue. Does that framing sound right before I go deeper into each branch?"</span>
+  </div>
+
+  <h4>Asking For Data</h4>
+  <div class="dialogue">
+    <span class="label">INSTEAD OF: "Do you have any data?"</span>
+    <span class="candidate">SAY: "To validate my first hypothesis — that this is a frequency decline among the 6–18 month cohort — the most decisive data point would be weekly transaction count per user for that cohort, trended over 12 weeks. If frequency is down, it confirms habituated disengagement. If frequency is flat but spend per transaction is lower, it's a different dynamic entirely. Do you have that split available?"</span>
+  </div>
+
+  <h4>Handling Ambiguity / Missing Data</h4>
+  <div class="dialogue">
+    <span class="label">CANDIDATE</span>
+    <span class="candidate">"We don't have that data, but let me work with assumptions. I'll assume that Revolut's 6–18 month cohort is approximately 3M users, based on typical cohort distribution for a platform at this scale. If even 10% of that cohort reduced transaction frequency from 5x/week to 3x/week, and average transaction value is £40, that's a revenue impact of roughly £48M per quarter. So even under conservative assumptions, this cohort is worth investigating first. I'll flag the assumption and we can validate post-interview."</span>
+  </div>
+
+  <h4>Recovering From A Wrong Turn</h4>
+  <div class="dialogue">
+    <span class="label">CANDIDATE</span>
+    <span class="candidate">"Actually, stepping back — I think I've been investigating the wrong branch. You mentioned earlier that new signups are actually up. If acquisition is healthy, the revenue drop is almost certainly a value or retention issue, not an acquisition one. Let me redirect my hypothesis tree toward transaction value and churn. My apologies for the detour — it's actually useful because it eliminates acquisition as a driver."</span>
+  </div>
+
+  <h4>Presenting The Recommendation</h4>
+  <div class="dialogue">
+    <span class="label">CANDIDATE (PYRAMID STRUCTURE)</span>
+    <span class="candidate">"My recommendation is to prioritize a re-engagement campaign targeting the 6–18 month cohort, specifically designed to reestablish Revolut as the primary daily spending card.
+
+Here's my reasoning in three parts: First, the data points to habituated disengagement — transaction frequency down 22% in this cohort — which is recoverable through habit-reinforcing interventions. Second, this cohort has the highest LTV trajectory but lowest intervention cost since they already trust the product. Third, we have proof of concept from Revolut's own referral bonus pilots that behavior-change nudges drive a 15–30% frequency uplift.
+
+Concretely, I'd suggest three actions in parallel: a push notification re-engagement series with spending milestones, a cashback activation campaign tied to primary card use, and a premium upgrade prompt for high-frequency users who would benefit from Metal benefits.
+
+On metrics: I'd track weekly active transaction rate for the target cohort, ARPU trend at 30/60/90 days, and premium plan upgrade conversion. Risk: if the root cause is competitive card superiority rather than habit, nudges alone won't work — we'd need a product response. I'd recommend a 4-week test before full rollout."</span>
+  </div>
+
+  <h3>Phrases That Signal Strength vs. Weakness</h3>
+  <table>
+    <tr><th>Weak Phrase</th><th>Strong Replacement</th><th>Why</th></tr>
+    <tr><td>"I think we should..."</td><td>"My recommendation is... because..."</td><td>Confidence + reasoning</td></tr>
+    <tr><td>"Maybe we could..."</td><td>"One high-priority option is... The tradeoff is..."</td><td>Decisiveness</td></tr>
+    <tr><td>"There are many factors..."</td><td>"The three MECE drivers are X, Y, Z..."</td><td>Structure</td></tr>
+    <tr><td>"It depends..."</td><td>"It depends on X. If X is true, I'd recommend A. If not, B."</td><td>Conditional logic</td></tr>
+    <tr><td>"I'm not sure but..."</td><td>"I'll work with an assumption: [state it clearly]. We can validate later."</td><td>Confidence under ambiguity</td></tr>
+    <tr><td>"Does that make sense?"</td><td>"Does that framing seem right before I go deeper?"</td><td>Invites dialogue, not approval-seeking</td></tr>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 9 — FULL WALKTHROUGH: INSTAGRAM -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch9">
+  <div class="chapter-number">Chapter 09 · Full Case Walkthrough</div>
+  <h2>Increase Instagram Revenue</h2>
+  <div class="chapter-subtitle">Complete walkthrough: Clarify → Issue Tree → Hypothesis → Solutions → Recommendation → Metrics → Risks</div>
+
+  <div class="box box-dark">
+    <div class="box-label">Case Prompt</div>
+    "Instagram's advertising revenue has been flat for three quarters despite user growth. The CEO has asked your team to identify the root cause and propose a strategy to return to double-digit revenue growth. How would you approach this?"
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase">Phase 1 · Clarify (3 min)</div>
+  <div class="dialogue">
+    <span class="label">CANDIDATE</span>
+    <span class="candidate">"Before I structure this, three clarifying questions. First — by 'flat revenue,' do we mean total ad revenue or revenue per user? These have very different implications — flat revenue with user growth means revenue per user is declining, which is actually a deteriorating business. Second — is this global or concentrated in specific markets, say the US vs. emerging markets? Instagram's ad markets have very different maturity profiles. Third — has this coincided with any known external shocks — iOS ATT changes, TikTok growth, economic slowdown affecting ad budgets?"</span>
+    <br><br>
+    <span class="label">INTERVIEWER</span>
+    <span class="interviewer">"Total ad revenue is flat despite 15% user growth, so yes — revenue per user is declining. It's global, though more pronounced in the US. And yes, this started roughly around the iOS 14.5 release."</span>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase">Phase 2 · Issue Tree (5 min)</div>
+  <div class="dialogue">
+    <span class="candidate">"With that context, let me structure the problem. Instagram's ad revenue can be decomposed as: Daily Active Users × Sessions per DAU × Ads per Session × CPM. User growth is healthy, so DAU isn't the issue. That means the decline is in one of three places: sessions per user, ad load, or CPM."</span>
+  </div>
+  <pre class="ascii">
+INSTAGRAM AD REVENUE FLAT (despite +15% DAU)
+├── Sessions per User DECLINING?
+│   ├── Users spending less time in-feed
+│   │   ├── Reels replacing feed time (different ad inventory)
+│   │   └── Engagement quality declining (less compelling content)
+│   └── Competing apps taking session share (TikTok)
+│
+├── Ads per Session DECLINING?
+│   ├── Meta deliberately reducing ad load (UX reason)
+│   └── Ad serving efficiency down (fewer qualifying ads to serve)
+│
+└── CPM DECLINING?
+    ├── Targeting signal loss (iOS ATT → less addressable inventory)
+    │   ├── Retargeting pools shrunk
+    │   └── Attribution broken → advertiser ROAS down → lower bids
+    ├── Competitive CPM compression
+    │   └── TikTok undercutting CPM for brand budgets
+    └── Ad quality / relevance decline
+        └── Lower CTR → lower effective CPM
+</pre>
+
+  <!-- PHASE 3 -->
+  <div class="phase">Phase 3 · Hypothesis & Investigation (5 min)</div>
+  <div class="dialogue">
+    <span class="candidate">"Given the iOS 14.5 correlation, my primary hypothesis is that CPM decline is the dominant driver — specifically through targeting signal loss. iOS ATT dramatically reduced the proportion of users who consent to cross-app tracking, which shrinks Instagram's ability to serve high-intent retargeting ads. Without deterministic targeting, advertiser ROAS drops, advertisers lower their bids, and CPM falls. This is a supply quality problem, not a volume problem.
+
+My secondary hypothesis is that Reels' growth is creating a structural mix shift — Reels inventory monetizes at lower CPM than feed, so user time is flowing into lower-yield inventory even as total engagement stays flat.
+
+To validate: I'd want (a) CPM trend by ad format — feed vs. Reels vs. Stories, (b) % of iOS users opted into tracking pre- vs. post-ATT, (c) advertiser ROAS trend reported in earnings calls, and (d) share of total time spent in Reels vs. feed for the last 4 quarters."</span>
+    <br><br>
+    <span class="label">INTERVIEWER</span>
+    <span class="interviewer">"Good. Assume CPM has dropped ~20% among iOS users and Reels now accounts for 40% of time spent but only 20% of ad revenue. What would you do?"</span>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase">Phase 4 · Solutions (5 min)</div>
+  <pre class="ascii">
+SOLUTION TREE: Restore Instagram Ad Revenue
+
+├── Fix CPM Decline (Primary Driver)
+│   ├── A. Rebuild targeting signal: Conversions API (server-side)
+│   │   — Bypasses ATT by tracking server-to-server, not device
+│   │   — Already exists, increase advertiser adoption
+│   ├── B. Privacy-preserving targeting: Advantage+ AI
+│   │   — Broad audience AI optimization without deterministic IDs
+│   │   — Meta's own alternative to cookie targeting
+│   └── C. First-party data partnerships
+│       — Retailer loyalty data clean rooms for targeting
+│
+├── Monetize Reels (Mix Shift Problem)
+│   ├── A. Increase Reels ad load (currently undermonetized)
+│   ├── B. Build native Reels ad format (30-sec creators)
+│   └── C. Performance ads in Reels (product demos / shoppable)
+│
+└── Expand Revenue Sources (Diversification)
+    ├── A. Creator partnerships / sponsored content marketplace
+    ├── B. Instagram Shopping commission model (take rate on GMV)
+    └── C. Subscription offering (Instagram verified/premium)
+</pre>
+
+  <!-- PHASE 5 -->
+  <div class="phase">Phase 5 · Recommendation (3 min)</div>
+  <div class="box box-success">
+    <div class="box-label">Recommendation — Pyramid Structure</div>
+    <strong>Top line:</strong> My recommendation is a two-track strategy: (1) accelerate Conversions API adoption to rebuild CPM in the short term, and (2) build Reels into a first-class ad product to capture the inventory shift over 12–18 months.<br><br>
+    <strong>Reason 1:</strong> Conversions API already exists and has shown 15–30% CPM recovery in advertiser pilots. This is the fastest lever with the highest certainty.<br>
+    <strong>Reason 2:</strong> Reels' 40% share of time spent vs. 20% of revenue is an undermonetization gap of ~$Xbn annually. Closing even half that gap at current scale is worth billions.<br>
+    <strong>Reason 3:</strong> Shopping and creator monetization are long-cycle bets but build defensibility against TikTok's creator economy appeal.
+  </div>
+
+  <!-- METRICS -->
+  <div class="phase">Phase 6 · Metrics & Risks</div>
+  <table>
+    <tr><th>Metric</th><th>What It Measures</th><th>Target</th></tr>
+    <tr><td>CPM by format (feed/Reels/Stories)</td><td>Price recovery per format</td><td>+15% CPM in 2 quarters</td></tr>
+    <tr><td>Conversions API adoption rate</td><td>% of advertisers using server-side</td><td>50% of top 1000 advertisers in 6 months</td></tr>
+    <tr><td>Reels ad revenue share</td><td>Closing the mix gap</td><td>35% of revenue vs. 40% of time spent</td></tr>
+    <tr><td>Advertiser ROAS (Meta-reported)</td><td>Health of advertiser ROI</td><td>Stable or improving vs. prior year</td></tr>
+    <tr><td>Revenue per User (RPU)</td><td>North Star — end state</td><td>Return to YoY growth within 3 quarters</td></tr>
+  </table>
+
+  <div class="box box-warning">
+    <div class="box-label">Key Risks</div>
+    1. Regulatory risk: EU/UK privacy regulators may restrict Conversions API workarounds under GDPR interpretations.<br>
+    2. Reels ad load risk: Over-inserting ads into Reels could accelerate user shift to TikTok — need careful A/B testing of load levels.<br>
+    3. Advertiser concentration: If 20% of advertisers drive 80% of CPM recovery, losing them to TikTok is catastrophic.
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 10 — REVOLUT REVENUE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch10">
+  <div class="chapter-number">Chapter 10 · Full Case Walkthrough</div>
+  <h2>Increase Revolut Revenue</h2>
+  <div class="chapter-subtitle">Fintech-specific decomposition. BNPL, premium, lending, interchange, FX.</div>
+
+  <div class="box box-dark">
+    <div class="box-label">Case Prompt</div>
+    "Revolut has 40 million users globally but only 3 million are on paid plans. Revenue growth is slowing despite strong user acquisition. What would you recommend?"
+  </div>
+
+  <div class="phase">Phase 1 · Clarify</div>
+  <div class="dialogue">
+    <span class="candidate">"Three clarifying questions. First — what's the current revenue mix between transaction-based revenue (interchange, FX spread), subscription revenue (paid plans), and financial products (lending, savings, trading)? This tells me where growth ceiling is. Second — when you say growth is slowing, is this absolute revenue or revenue growth rate? And is it across all markets or concentrated? Third — what's the current free-to-paid conversion rate and what does the 37M free user base look like in terms of engagement?"</span>
+    <br><br>
+    <span class="label">INTERVIEWER</span>
+    <span class="interviewer">"Revenue is roughly 60% transaction-based, 25% subscriptions, 15% financial products. Growth is slowing in absolute terms. Free users are moderately engaged — averaging 5 transactions per month."</span>
+  </div>
+
+  <div class="phase">Phase 2 · Equation & Issue Tree</div>
+  <div class="equation">
+    <div class="eq-label">Revolut Revenue Model</div>
+    <div class="eq-main">Revenue = (Volume × Take Rate) + (Paid Users × ARPU) + (Financial Products Revenue)</div>
+    <div class="eq-sub">
+      Volume = 40M users × 5 tx/month × avg £40/tx = £8Bn GMV/month<br>
+      Take Rate ≈ 0.3–0.5% blended (interchange + FX spread)<br>
+      Paid: 3M × £8/month avg ≈ £24M/month subscriptions<br>
+      Growth levers: improve each of these three buckets independently
+    </div>
+  </div>
+
+  <pre class="ascii">
+REVOLUT REVENUE GROWTH PROBLEM
+├── Transaction Revenue Not Growing
+│   ├── Volume plateau
+│   │   ├── User engagement flat (transactions/user stagnant)
+│   │   └── User acquisition cost rising
+│   └── Take Rate under pressure
+│       ├── Pricing competition (competitors cutting FX fees)
+│       └── Market regulatory pressure on interchange
+│
+├── Subscription Conversion Low (3M of 40M = 7.5%)
+│   ├── Value perception gap (free tier perceived as "enough")
+│   ├── Upgrade trigger absent (no forcing function to pay)
+│   └── Wrong audience for premium (free users not high-value segment)
+│
+└── Financial Products Underpenetrated (15% of revenue)
+    ├── Credit underutilized (BNPL, Revolut Credit)
+    ├── Savings underutilized (Savings Vaults)
+    └── Investing underutilized (Stocks, Crypto)
+</pre>
+
+  <div class="phase">Phase 3 · Prioritization</div>
+  <p>The biggest lever is the 37M free users who are moderately engaged. At 7.5% paid conversion, a 2x improvement to 15% would add 3M premium users × £8 ARPU = £24M/month new subscription revenue. This dwarfs the transaction take rate improvement potential in the short term.</p>
+
+  <div class="phase">Phase 4 · Solution Tree</div>
+  <pre class="ascii">
+HOW TO DOUBLE PAID CONVERSION RATE
+
+├── 1. Make the Value Gap Visible
+│   ├── Real-time "savings counter" in-app showing how much
+│   │   free FX cap they've used this month
+│   ├── "You would have saved £X in fees this month on Plus"
+│   └── Triggered at point of friction (fee charged moment)
+│
+├── 2. Create Forcing Functions
+│   ├── Increase monthly free FX allowance friction
+│   ├── Limit concurrent card slots on free tier
+│   └── Waitlist mechanic for premium features (Metal concierge)
+│
+├── 3. Smarter Segmentation Upgrade Flow
+│   ├── Identify "latent premium" users: high engagement, low conversion
+│   ├── Targeted offers at power-user behavioral moments
+│   └── Annual plan discount (improves LTV, reduces churn friction)
+│
+└── 4. Financial Product Cross-Sell
+    ├── Revolut Credit at checkout (BNPL-style)
+    ├── Savings Vault with rate visible on home screen
+    └── Crypto/Stocks with first-trade onboarding in 3 taps
+</pre>
+
+  <div class="phase">Phase 5 · Recommendation</div>
+  <div class="box box-success">
+    <div class="box-label">Final Recommendation</div>
+    <strong>Primary bet:</strong> Convert 20% of the 37M free users to paid over 18 months via a "make the value gap visible" campaign + plan-gating strategy. At 7.4M paid users × £8 ARPU, subscription revenue 2.5x's from £24M to £59M/month.<br><br>
+    <strong>Secondary bet:</strong> Launch an aggressive cross-sell motion for Revolut Credit and Savings Vaults to the existing paid base — these users already trust Revolut with their money and have higher propensity to engage with financial products.<br><br>
+    <strong>Guardrail:</strong> Monitor free user NPS and DAU during any gating experiments. A free user who becomes hostile is expensive to win back.
+  </div>
+
+  <table>
+    <tr><th>Metric</th><th>Current</th><th>Target (18 months)</th></tr>
+    <tr><td>Paid conversion rate</td><td>7.5%</td><td>15%</td></tr>
+    <tr><td>Monthly subscription revenue</td><td>£24M</td><td>£59M</td></tr>
+    <tr><td>Financial products penetration</td><td>15% of users</td><td>25% of users</td></tr>
+    <tr><td>ARPU (blended)</td><td>~£3/user/month</td><td>£5+/user/month</td></tr>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 11 — REVOLUT ONBOARDING -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch11">
+  <div class="chapter-number">Chapter 11 · Full Case Walkthrough</div>
+  <h2>Improve Revolut Onboarding</h2>
+  <div class="chapter-subtitle">Activation funnel analysis, drop-off diagnosis, and habit formation design.</div>
+
+  <div class="box box-dark">
+    <div class="box-label">Case Prompt</div>
+    "Only 40% of users who download Revolut make a transaction in the first 7 days. The VP of Growth wants to improve this to 65%. How would you approach this?"
+  </div>
+
+  <div class="phase">Phase 1 · Clarify</div>
+  <div class="dialogue">
+    <span class="candidate">"Three questions before I structure this. First — what does the current activation funnel look like step by step: download → account creation → KYC → first load → first transaction? I need to know where in the funnel we're losing people. Second — is the 40% consistent across channels and geographies, or is there a specific cohort (e.g., a paid acquisition channel) that's particularly low? Third — what's the current KYC completion rate and how long does it take on average?"</span>
+    <br><br>
+    <span class="label">INTERVIEWER</span>
+    <span class="interviewer">"KYC completion is 70% — so 70% complete KYC but only 40% transact in 7 days. Average KYC takes 4 minutes. Drop-off is consistent across channels but slightly worse on iOS in the UK."</span>
+  </div>
+
+  <div class="phase">Phase 2 · Funnel Issue Tree</div>
+  <pre class="ascii">
+ACTIVATION FUNNEL: Only 40% of Downloads → First Transaction in 7 days
+
+Download (100%)
+    │
+    ▼ KYC completion rate: 70% → 30% drop here
+Account + KYC (70%)
+    │
+    ▼ Card load rate: assume 80% of KYC completers
+First Load (56%)
+    │
+    ▼ Transaction rate: 40/56 = ~71% of loaders transact
+First Transaction (40%)
+
+PROBLEM CONCENTRATION:
+├── KYC Funnel: 30% drop (HIGHEST DROP)
+│   ├── Friction in document upload flow
+│   ├── Liveness check failures (poor lighting, errors)
+│   └── Users abandon due to time/context switch
+└── Post-KYC Activation: 29% drop (after loading)
+    ├── No clear first-use prompt after KYC
+    ├── Card takes 5–7 days to arrive (no virtual card emphasis)
+    └── No habit-forming trigger in days 1–7
+</pre>
+
+  <div class="phase">Phase 3 · Hypothesis</div>
+  <div class="dialogue">
+    <span class="candidate">"My primary hypothesis is that the KYC abandonment is a friction + context problem, not a motivation problem. Users who reach KYC have enough intent — they downloaded and started registration. The issue is that KYC introduces unexpected effort (document finding, liveness check) at a moment when users expected to be 'in' already. The second hypothesis is that even activated users don't have a clear 'first transaction' moment — there's no designed aha-moment experience. Both are fixable."</span>
+  </div>
+
+  <div class="phase">Phase 4 · Solutions</div>
+  <pre class="ascii">
+SOLUTION TREE: Improve Activation from 40% → 65%
+
+├── Reduce KYC Friction (fix the 30% drop)
+│   ├── AI-assisted document scan (autofill from ID photo)
+│   ├── Reduce liveness check friction (better guidance)
+│   ├── "Save & resume" KYC flow (reduce abandonment on context switch)
+│   └── KYC progress bar with time estimate ("2 min left")
+│
+├── Design the Aha Moment
+│   ├── Virtual card available immediately on KYC completion
+│   ├── Onboarding reward: "£5 cashback on your first transaction"
+│   └── Guided first-transaction flow: "Tap to pay at your next coffee"
+│
+└── Day 1–7 Habit Reinforcement
+    ├── Day 1: "Your card is ready — here's how to use it today"
+    ├── Day 3: Spending insight notification ("You saved on FX today")
+    └── Day 7: Progress summary ("You've made 3 transactions — here's what you saved vs. your old bank")
+</pre>
+
+  <div class="phase">Phase 5 · Metrics & Recommendation</div>
+  <table>
+    <tr><th>Metric</th><th>Current</th><th>Target</th><th>Intervention</th></tr>
+    <tr><td>KYC completion rate</td><td>70%</td><td>85%</td><td>AI scan + resume flow</td></tr>
+    <tr><td>D7 activation rate</td><td>40%</td><td>65%</td><td>Virtual card + guided first tx</td></tr>
+    <tr><td>D30 retention (cohort)</td><td>Baseline</td><td>+10pp</td><td>Day 1–7 habit loop</td></tr>
+    <tr><td>Time to first transaction</td><td>~72 hrs</td><td>&lt;24 hrs</td><td>Virtual card immediately post-KYC</td></tr>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 12 — NETFLIX -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch12">
+  <div class="chapter-number">Chapter 12 · Full Case Walkthrough</div>
+  <h2>Increase Netflix Revenue</h2>
+  <div class="chapter-subtitle">Password sharing crackdown, ad tier, price elasticity, and international growth levers.</div>
+
+  <div class="box box-dark">
+    <div class="box-label">Case Prompt</div>
+    "Netflix subscriber growth has stalled in developed markets. The board wants a strategy for the next 3 years to return to double-digit revenue growth. How would you think about this?"
+  </div>
+
+  <div class="phase">Phase 1 · Clarify</div>
+  <div class="dialogue">
+    <span class="candidate">"To scope this properly: are we optimizing for subscriber count, revenue, or profit? In Netflix's case, these can diverge — an ad tier adds revenue per user without adding subscribers. Also, is 'stalled growth' in specific markets or global? I'd expect growth opportunity to look very different in North America vs. Southeast Asia. And third — is the constraint content, pricing, or competition?"</span>
+    <br><br>
+    <span class="label">INTERVIEWER</span>
+    <span class="interviewer">"Revenue growth is the priority. North America is essentially saturated. Competition is intensifying. Content spend is constrained at current levels."</span>
+  </div>
+
+  <div class="phase">Phase 2 · Equation + Issue Tree</div>
+  <div class="equation">
+    <div class="eq-label">Netflix Revenue</div>
+    <div class="eq-main">Revenue = Subscribers × ARPU</div>
+    <div class="eq-sub">
+      Subscribers: can't grow in NA → need to grow ARPU or expand new markets<br>
+      ARPU levers: price increase, ad tier, paid sharing<br>
+      New markets: India, SEA, LatAm, Africa — low ARPU but high volume potential
+    </div>
+  </div>
+
+  <pre class="ascii">
+NETFLIX REVENUE GROWTH LEVERS
+├── ARPU Expansion (same subscriber base)
+│   ├── Price increase (standard/premium tiers)
+│   │   └── Risk: elasticity → churn among price-sensitive segments
+│   ├── Ad-supported tier (new revenue per sub + new subscriber segment)
+│   │   └── Opportunity: lower price point brings back churned users
+│   └── Paid sharing enforcement
+│       └── Converts password sharers → paying subscribers
+│
+├── Subscriber Expansion (new markets)
+│   ├── Emerging markets: India, Indonesia, Brazil
+│   │   ├── Lower price tier to match purchasing power
+│   │   └── Local language content investment
+│   └── Underserved segments in existing markets
+│       └── Sports, live events (currently out of scope for Netflix)
+│
+└── New Revenue Streams
+    ├── Merchandising / licensing (Stranger Things, Squid Game IP)
+    ├── Gaming (Netflix Games — currently low engagement)
+    └── Live events (Netflix standup, sports experiments)
+</pre>
+
+  <div class="phase">Phase 3 → Recommendation</div>
+  <div class="box box-success">
+    <div class="box-label">3-Year Revenue Growth Strategy</div>
+    <strong>Year 1:</strong> Paid sharing enforcement (highest near-term revenue, lowest content cost) + scale ad-supported tier. Together, these could add 20M subscribers and +15% ARPU to existing subscribers on the Standard plan.<br><br>
+    <strong>Year 2:</strong> Price increase for Standard/Premium (with ad tier as soft landing). Use expanded ARPU to fund content in top 5 emerging markets (India priority).<br><br>
+    <strong>Year 3:</strong> International subscriber growth becomes primary engine. India alone represents a 100M subscriber opportunity at lower ARPU — but with ad revenue overlay, blended revenue/user can approach NA levels.
+  </div>
+
+  <table>
+    <tr><th>Lever</th><th>Timeline</th><th>Revenue Impact</th><th>Risk</th></tr>
+    <tr><td>Paid sharing enforcement</td><td>Q1–Q2</td><td>High, immediate</td><td>Subscriber count optics</td></tr>
+    <tr><td>Ad tier growth</td><td>Q2–Q4</td><td>Medium (builds over time)</td><td>Ad market cyclicality</td></tr>
+    <tr><td>Price increase</td><td>Q3</td><td>High but churn risk</td><td>Elasticity uncertainty</td></tr>
+    <tr><td>International expansion</td><td>Year 2–3</td><td>Very high, long-cycle</td><td>Content cost, local competition</td></tr>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 13 — METRICS -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch13">
+  <div class="chapter-number">Chapter 13</div>
+  <h2>Metrics Architecture</h2>
+  <div class="chapter-subtitle">North Star, input/output metrics, guardrails, and leading vs. lagging indicators.</div>
+
+  <h3>The Metrics Hierarchy</h3>
+  <pre class="ascii">
+┌─────────────────────────────────────────────────────────┐
+│                   NORTH STAR METRIC                      │
+│           One number that captures long-term value       │
+│           Examples: Weekly Active Users, GMV, ARR        │
+└──────────────────────────┬──────────────────────────────┘
+                            │
+              ┌─────────────┼─────────────┐
+              ▼             ▼             ▼
+         INPUT METRICS   INPUT        INPUT
+      (Leading indicators — what teams control)
+         Acquisition   Activation   Retention
+              │             │           │
+              └─────────────┴───────────┘
+                            │
+                    OUTPUT METRICS
+               (Lagging results of inputs)
+                 Revenue, DAU, Market Share
+                            │
+                    GUARDRAIL METRICS
+              (What you must NOT break)
+          NPS, Support Volume, Regulatory Compliance
+</pre>
+
+  <h3>Examples by Company</h3>
+  <table>
+    <tr><th>Company</th><th>North Star</th><th>Input Metrics</th><th>Guardrails</th></tr>
+    <tr><td>Revolut</td><td>Revenue per Active User</td><td>D7 activation, Paid conversion, Transactions/user</td><td>Fraud rate, KYC pass rate, Chargeback rate</td></tr>
+    <tr><td>Instagram</td><td>Time Spent per DAU</td><td>Reels completion rate, Share rate, Feed CTR</td><td>Negative content exposure, Account health</td></tr>
+    <tr><td>Netflix</td><td>Household Retention Rate</td><td>Completion rate, Content discovery rate</td><td>Cancel rate, Debt levels</td></tr>
+    <tr><td>Paytm</td><td>Monthly Transacting Users</td><td>UPI transaction count, BNPL penetration, GMV</td><td>Failed transaction rate, Regulatory compliance</td></tr>
+  </table>
+
+  <h3>Leading vs. Lagging Indicators</h3>
+  <div class="grid-2">
+    <div class="box box-concept">
+      <div class="box-label">Leading (Predictive)</div>
+      Change before the North Star moves. Use to steer in real-time.<br><br>
+      Examples: D7 retention predicts 30-day retention. Content completion rate predicts subscriber retention. Referral rate predicts next month's acquisition.
+    </div>
+    <div class="box box-warning">
+      <div class="box-label">Lagging (Outcome)</div>
+      Confirm what already happened. Use for reporting and learning.<br><br>
+      Examples: Monthly Revenue, Subscriber Count, NPS Score. By the time these change, it's too late to course-correct in the same cycle.
+    </div>
+  </div>
+
+  <h3>Counter Metrics — Critical Concept</h3>
+  <div class="box box-danger">
+    <div class="box-label">Always Pair Every Recommendation With A Counter Metric</div>
+    Every optimization has an unintended consequence. A counter metric ensures you catch it.<br><br>
+    <strong>Example:</strong> Increasing ad load on Instagram → CPM revenue up, but watch Time Spent (counter metric). If time spent drops faster than CPM improves, you've broken the core product.<br><br>
+    <strong>Revolut example:</strong> Gating free tier features to drive premium conversion → Paid CVR up (primary), but watch Free User DAU (counter). If free users disengage and leave, long-term growth erodes.
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 14 — PRACTICE CASES -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch14">
+  <div class="chapter-number">Chapter 14</div>
+  <h2>40 Practice Cases</h2>
+  <div class="chapter-subtitle">Organized by type. Solve 2 per day. Record yourself. Review for structure.</div>
+
+  <h3>Revenue Cases</h3>
+  <ol>
+    <li>Spotify Premium conversion has dropped 5% in Europe. How do you diagnose and fix it?</li>
+    <li>Airbnb's average booking value has declined 12%. What are the possible causes?</li>
+    <li>Paytm's UPI revenue contribution is falling due to zero-MDR regulation. How do you offset it?</li>
+    <li>Google Search ad revenue is flat despite query volume growth. Why?</li>
+    <li>Amazon Prime subscription growth has stalled in India. How do you accelerate it?</li>
+    <li>Revolut Metal plan has only 1% penetration of premium users. How do you grow it?</li>
+    <li>YouTube Shorts is growing but monetizing at 30% of long-form CPM. What do you do?</li>
+    <li>A SaaS company's ARR growth dropped from 40% to 15%. What happened?</li>
+  </ol>
+
+  <h3>Growth Cases</h3>
+  <ol start="9">
+    <li>WhatsApp Pay wants to reach 50M users in India in 12 months. How do you get there?</li>
+    <li>Zerodha wants to expand to Tier 2/3 cities. What's your GTM?</li>
+    <li>Duolingo's DAU has plateaued. How do you reignite growth?</li>
+    <li>Instagram Reels is losing Gen Z to TikTok in the US. What do you do?</li>
+    <li>Revolut wants to enter India. How do you approach this?</li>
+    <li>A healthcare app has great retention but poor acquisition. Fix the growth loop.</li>
+    <li>A B2B SaaS company wants to move upmarket from SMB to Enterprise. How?</li>
+    <li>Spotify wants to grow podcast engagement. How do you structure the strategy?</li>
+  </ol>
+
+  <h3>Profitability Cases</h3>
+  <ol start="17">
+    <li>Revolut's unit economics in Germany are 40% worse than the UK. Why?</li>
+    <li>A food delivery startup's CAC has tripled in 12 months. Diagnose and fix.</li>
+    <li>Netflix's content spend is growing faster than revenue. How do you close the gap?</li>
+    <li>An e-commerce company's gross margin has fallen from 35% to 22%. Why?</li>
+    <li>Uber's driver incentive spend is 40% of revenue in a new market. Is this sustainable?</li>
+    <li>A fintech's payment processing cost is 70% of variable cost. How do you reduce it?</li>
+  </ol>
+
+  <h3>Operations / Process Cases</h3>
+  <ol start="23">
+    <li>Revolut's customer support resolution time has doubled. How do you fix it?</li>
+    <li>A marketplace's seller onboarding takes 3 weeks. How do you cut it to 3 days?</li>
+    <li>An engineering team's deployment frequency has dropped 50%. What happened?</li>
+    <li>A bank's KYC approval time is 72 hours. Competitors do it in 10 minutes. Fix it.</li>
+    <li>A startup's hiring process has a 60% candidate drop-off rate. Diagnose it.</li>
+  </ol>
+
+  <h3>Marketplace Cases</h3>
+  <ol start="28">
+    <li>Airbnb has a supply shortage in 3 major cities. How do you add supply quickly?</li>
+    <li>Uber's driver-to-rider ratio is falling in London. Diagnose and fix.</li>
+    <li>Swiggy's order cancellation rate has increased 20%. Why, and what do you do?</li>
+    <li>A B2B marketplace has high GMV but low repeat purchase rate. Fix it.</li>
+  </ol>
+
+  <h3>Fintech / Payments Cases</h3>
+  <ol start="32">
+    <li>Revolut's chargeback rate is 3x industry average. How do you reduce it?</li>
+    <li>CRED's burn rate is high and monetization is unclear. Propose a monetization strategy.</li>
+    <li>A BNPL product has a 25% default rate among 18–24 year olds. What do you do?</li>
+    <li>A digital bank's savings account has a 70% dormancy rate. How do you activate users?</li>
+  </ol>
+
+  <h3>Platform / AI Cases</h3>
+  <ol start="36">
+    <li>You're the PM for an AI coding assistant. Engagement drops after week 2. Why?</li>
+    <li>Paytm wants to build an AI financial advisor. How do you scope V1?</li>
+    <li>An enterprise SaaS platform wants to add AI features. How do you prioritize?</li>
+    <li>A search product's AI-generated answers are causing 20% fewer ad clicks. What do you do?</li>
+    <li>Your company wants to build an internal LLM. Build vs. buy analysis — how do you structure it?</li>
+  </ol>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHAPTER 15 — REVOLUT INTERVIEW DECODED -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter" id="ch15">
+  <div class="chapter-number">Chapter 15 · Appendix</div>
+  <h2>Revolut Interview Decoded</h2>
+  <div class="chapter-subtitle">Based on the official Revolut Problem Solving Interview Guide — what each dimension actually means.</div>
+
+  <div class="box box-dark">
+    <div class="box-label">Revolut's 5 Evaluation Dimensions</div>
+    Structure · Analytical Thinking · Data-Driven Mindset · Communication · Practical Judgement
+  </div>
+
+  <table>
+    <tr><th>Dimension</th><th>What Revolut Actually Tests</th><th>How To Signal It</th></tr>
+    <tr>
+      <td><strong>Structure</strong></td>
+      <td>Can you MECE-decompose an ambiguous problem without being told how?</td>
+      <td>Always build the issue tree before proposing solutions. Verbalize your structure: "I'm splitting this into X, Y, Z because..."</td>
+    </tr>
+    <tr>
+      <td><strong>Analytical Thinking</strong></td>
+      <td>Can you identify root causes, not symptoms? Can you eliminate wrong branches?</td>
+      <td>Use hypothesis trees. Show you can rule things out: "We can eliminate X because..."</td>
+    </tr>
+    <tr>
+      <td><strong>Data-Driven Mindset</strong></td>
+      <td>Do you ask for specific data? Can you work with assumptions when data isn't available?</td>
+      <td>Always specify what data you want and why. When data isn't given, state an assumption clearly and calculate anyway.</td>
+    </tr>
+    <tr>
+      <td><strong>Communication</strong></td>
+      <td>Do you think out loud? Can a non-expert follow your reasoning?</td>
+      <td>Narrate every transition. Use signposting: "Moving from diagnosis to solutions now..." Don't go silent.</td>
+    </tr>
+    <tr>
+      <td><strong>Practical Judgement</strong></td>
+      <td>Are your solutions realistic given real-world constraints?</td>
+      <td>Always anchor recommendations to feasibility, timeline, and org capability. Avoid moonshots without a path.</td>
+    </tr>
+  </table>
+
+  <h3>Revolut's Core Values Mapped to Interview Behaviors</h3>
+  <table>
+    <tr><th>Value</th><th>What It Means in the Interview</th></tr>
+    <tr><td>Never Settle</td><td>Push your analysis one level deeper than comfortable. Don't accept "acquisition is the problem" — find out which part of acquisition.</td></tr>
+    <tr><td>Dream Team</td><td>Acknowledge tradeoffs and ownership clearly. "This solution requires Legal sign-off — I'd want to loop them in at step 2."</td></tr>
+    <tr><td>Think Deeper</td><td>Your first answer isn't deep enough. Go to root causes. Use "why" at least 2 more levels than you're comfortable with.</td></tr>
+    <tr><td>Get It Done</td><td>Don't get stuck in diagnosis. At minute 15 of a 20-minute case, you must have a recommendation, even if uncertain.</td></tr>
+    <tr><td>Deliver Wow</td><td>The recommendation should be unexpected-but-obvious in retrospect. Not just "improve onboarding" but "reduce KYC time from 4 min to 90 seconds with AI document scan — here's the 3-month roadmap."</td></tr>
+  </table>
+
+  <h3>The 5 Most Common Failures (Revolut-Specific)</h3>
+  <ul class="checklist cross">
+    <li><strong>Solving before framing:</strong> Jumping to "we should improve the referral program" before building the issue tree. The interviewer immediately knows you're pattern-matching, not reasoning.</li>
+    <li><strong>Asking for all data at once:</strong> "Can you share all the metrics?" is weak. Ask for one specific metric, explain why, then ask the next. Shows intentionality.</li>
+    <li><strong>Generic solutions:</strong> "Improve UX" or "better marketing" are disqualifying. Every solution must have a specific mechanism and a measurable outcome.</li>
+    <li><strong>No recommendation:</strong> Ending with "it depends" without a clear recommendation is a fatal error. Pick a path. State your confidence level. But pick.</li>
+    <li><strong>Ignoring hints:</strong> When the interviewer says "interesting — what about [X]?" they are giving you a signal. Pivot. Don't defend your original branch stubbornly.</li>
+  </ul>
+
+  <div class="summary">
+    <h4>Final Summary — The 7 Mental Moves of a Great Case Interview</h4>
+    <ul>
+      <li><strong>1. Clarify</strong> — Confirm the problem, metric, scope, and constraints before structuring</li>
+      <li><strong>2. Map</strong> — Build a MECE Issue Tree before proposing any solution</li>
+      <li><strong>3. Prioritize</strong> — Pick 1–2 branches based on probability and impact</li>
+      <li><strong>4. Hypothesize</strong> — State a directional belief and design a test for it</li>
+      <li><strong>5. Validate</strong> — Ask for specific data; work with assumptions when unavailable</li>
+      <li><strong>6. Recommend</strong> — Lead with conclusion (Pyramid Principle); give 3 supporting reasons</li>
+      <li><strong>7. Govern</strong> — Define metrics, guardrails, counter metrics, and risks before closing</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+  // Smooth scroll + active sidebar
+  document.querySelectorAll('.sidebar a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Highlight active section on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.sidebar a').forEach(a => a.style.color = '');
+        const id = entry.target.id;
+        const active = document.querySelector(`.sidebar a[href="#${id}"]`);
+        if (active) active.style.color = '#00D4AA';
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.chapter').forEach(ch => observer.observe(ch));
+</script>
+</body>
+</html>
